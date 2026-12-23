@@ -15,12 +15,14 @@ Run these from a node or a management server with cluster rights. They only read
    Get-ClusterResource | Where-Object State -ne 'Online' | Format-Table Name, State, OwnerNode, ResourceType
    ```
 
-3. **Are the Cluster Shared Volumes online, without redirected access?**
+3. **Are the Cluster Shared Volumes online, and is the redirected access expected?**
 
    ```powershell
    Get-ClusterSharedVolume
    Get-ClusterSharedVolumeState | Format-Table Name, Node, StateInfo, FileSystemRedirectedIOReason, BlockRedirectedIOReason
    ```
+
+   ReFS on Storage Spaces Direct shows `FileSystemRedirected` with reason `FileSystemReFs`. That is by design. Other reasons deserve a look.
 
 4. **On Storage Spaces Direct: are the disks healthy and is a repair running?**
 

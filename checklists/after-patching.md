@@ -38,12 +38,14 @@ These checks only read, so you can run them on a cluster in production. Run them
    Get-VirtualDisk | Format-Table FriendlyName, HealthStatus, OperationalStatus
    ```
 
-6. **Volumes in direct access and spread over the nodes**
+6. **Volumes with the same access as before, and spread over the nodes**
 
    ```powershell
    Get-ClusterSharedVolumeState | Format-Table Name, Node, StateInfo
    Get-ClusterSharedVolume | Group-Object OwnerNode | Format-Table Name, Count
    ```
+
+   A volume formatted with ReFS on Storage Spaces Direct shows file system redirected access. That is by design, so compare with the state before the update.
 
 7. **VMs spread over the nodes**
 
